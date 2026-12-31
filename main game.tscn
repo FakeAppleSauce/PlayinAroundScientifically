@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://pgw1x474bj2h"]
+
+[ext_resource type="PackedScene" uid="uid://ff6a4t1xp5l" path="res://high_level_ui.tscn" id="1_4kff6"]
+[ext_resource type="PackedScene" uid="uid://clvy3k4xj7lmf" path="res://character_player.tscn" id="2_2cfhi"]
+[ext_resource type="Script" path="res://multiplayer_spawner.gd" id="3_rv83s"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_rcqnf"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="HighLevelUI" parent="." instance=ExtResource("1_4kff6")]
+
+[node name="Floor" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor"]
+position = Vector2(517, 585)
+shape = SubResource("WorldBoundaryShape2D_rcqnf")
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="."]
+_spawnable_scenes = PackedStringArray("res://character_player.tscn")
+spawn_path = NodePath("..")
+script = ExtResource("3_rv83s")
+network_player = ExtResource("2_2cfhi")
